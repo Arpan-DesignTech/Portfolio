@@ -22,6 +22,16 @@ Redesign brief (2027-01): lens-led six-chapter journey (First Frame, Bengaluru, 
 - Owner Studio: upload/delete photos, add/edit/delete projects; members are blocked
 - Test pass iteration_1 (frontend ~92%); fixed afterwards: video lightbox close blocked by HUD, unclear toast for invalid contact details, test ids on Studio delete buttons. Self-checked, not re-run through the testing agent.
 
+## Realism pass (2027-01-01, in progress: built, NOT yet verified by the testing agent)
+- 3D layer split into `src/world/`: `kit.js` (helpers), `figure.js` (one IK-rigged character: walk cycle with planted feet, seated, riding), `bike.js` (Himalayan 450 + rider), `city.js`, `workshop.js`, `road.js`, `world.js` (renderer, looks, camera, adaptive quality).
+- Shadow maps that follow the subject, image-based reflections, bloom on light sources, adaptive quality step-down on slow devices.
+- City: detailed range, car shapes with lights, plaza, studio entrance with sliding doors, Arpan walks to the door.
+- Workshop: illustrated station boards, benches with props, track lights, pendants, window wall, desk zone, seated figure typing, dog, gear wall.
+- Road: textured asphalt, parapets, km stones, village, conifers/broadleaf, boulders, river valley at the end, viewpoint, prayer flags, rider stays visible in rider's view, walks to the edge and raises the camera at the end.
+- Archive empty state is an undeveloped film roll; ride cards use the real portrait frame of each video.
+- "Stack trace" text in page source is the preview's dormant developer error tool, not an app error; no runtime errors found in a full walkthrough.
+- Source ZIP served at `/arpan-portfolio-source.zip` (frontend/public). Remove before publishing.
+
 ## Backlog
 - P0: owner uploads real photos and film frames in Studio (gallery still shows labelled placeholders; Instagram/Facebook media can't be pulled automatically)
 - P1: custom confirm dialog for Studio deletes (currently browser confirm; photo delete has none)
