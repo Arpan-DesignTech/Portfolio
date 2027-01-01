@@ -86,7 +86,7 @@ function StationCard({ station, projects, onOpen }) {
                 {projects.length === 0 && (
                     <div>
                         <p className="text-sm leading-relaxed text-[#d5cfc0]">{station.note}</p>
-                        <span className="ph-tag mt-3">Case study needed</span>
+                        <p className="mono mt-3 text-[10px] uppercase tracking-[0.16em] text-[#c8f04a]">Case study in progress</p>
                     </div>
                 )}
             </div>
@@ -122,6 +122,24 @@ export function Workshop({ station, projects, onOpen, onStation }) {
     );
 }
 
+// hashtags and handles belong on YouTube, not on the card
+const cleanTitle = (t) => t.replace(/[#@][^\s#@]+/g, "").replace(/[\u200b-\u206f]/g, "").replace(/\s+/g, " ").replace(/^(shot on|by)\s*(by)?\s*$/i, "").trim() || "On the road";
+const filmDate = (d) => new Date(d).toLocaleDateString("en-GB", { month: "short", year: "numeric" });
+function VideoCard({ v, onPlay }) {
+    const [src, setSrc] = useState(v.poster || v.thumb);
+    return (
+        <button data-testid={`video-${v.id}`} onClick={() => onPlay(v)} aria-label={`Play ${cleanTitle(v.title)}`} className={`frame-hover group relative flex-none overflow-hidden rounded-xl bg-black text-left ${v.short ? "w-28 sm:w-36" : "w-60 sm:w-80"}`}>
+            <img src={src} alt={`Frame from the Moto Yatra film: ${cleanTitle(v.title)}`} loading="lazy" onError={() => src !== v.thumb && setSrc(v.thumb)} className={`w-full object-cover ${v.short ? "aspect-[9/16]" : "aspect-video"}`} />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25" />
+            <span className="absolute left-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-[#c8f04a] text-[#0e0e0c] transition-transform duration-300 group-hover:scale-110"><Play size={13} fill="currentColor" /></span>
+            <span className="absolute bottom-2.5 left-3 right-3">
+                <span className="mono block text-[9px] uppercase tracking-[0.16em] text-[#c8f04a]">{v.short ? "Short" : "Film"} · {filmDate(v.published)}</span>
+                <span className="mt-1 line-clamp-2 block text-xs font-medium leading-snug">{cleanTitle(v.title)}</span>
+            </span>
+        </button>
+    );
+}
+
 export function Road({ videos }) {
     const [playing, setPlaying] = useState(null);
     return (
@@ -143,15 +161,9 @@ export function Road({ videos }) {
             <Beat ch={3} from={0.86} to={1.2} className={`${PAD} bottom-[12vh]`}>
                 <p className="eyebrow">Moto Yatra · latest from the saddle</p>
                 {videos.length ? (
-                    <div data-testid="moto-videos" className="mt-4 flex gap-3 overflow-x-auto pb-2" data-lenis-prevent>
-                        {videos.slice(0, 5).map((v) => (
-                            <button key={v.id} data-testid={`video-${v.id}`} onClick={() => setPlaying(v)} className="frame-hover group relative w-56 flex-none overflow-hidden rounded-xl text-left sm:w-64">
-                                <img src={v.thumb} alt="" loading="lazy" className="aspect-video w-full object-cover" />
-                                <span className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent" />
-                                <span className="absolute left-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#c8f04a] text-[#0e0e0c]"><Play size={13} fill="currentColor" /></span>
-                                <span className="absolute bottom-2.5 left-3 right-3 line-clamp-2 text-xs font-medium">{v.title}</span>
-                            </button>
-                        ))}
+                    <div data-testid="moto-videos" className="mt-4 flex items-end gap-3 overflow-x-auto pb-2" data-lenis-prevent>
+                        {videos.slice(0, 5).map((v) => <VideoCard key={v.id} v={v} onPlay={setPlaying} />)}
+                        <a href={DESIGNER.links[4].href} target="_blank" rel="noopener noreferrer" data-testid="moto-channel-link" className="hud-btn flex-none self-center whitespace-nowrap">All rides <ArrowUpRight size={11} className="inline" /></a>
                     </div>
                 ) : (
                     <a href={DESIGNER.links[4].href} target="_blank" rel="noopener noreferrer" data-testid="moto-channel-link" className="btn-ghost mt-4 inline-flex items-center gap-2">Watch Moto Yatra on YouTube <ArrowUpRight size={14} /></a>
@@ -172,9 +184,27 @@ export function Road({ videos }) {
     );
 }
 
-const FRAME_SHAPES = ["aspect-[4/5]", "aspect-[3/2]", "aspect-square"];
+// A roll with no photographs yet is shown as what it is: exposed film, not yet
+// developed. It reads as part of the archive rather than as a missing image.
+function EmptyRoll({ place, i }) {
+    return (
+        <Reveal>
+            <div data-testid={`roll-empty-${place.id}`} className="film-strip" role="img" aria-label={`${place.id}: this roll has not been developed yet`}>
+                <div className="film-frames">
+                    {[0, 1, 2, 3].map((k) => (
+                        <div key={k} className="film-frame" style={{ "--tone": `${(i * 47 + k * 19) % 360}` }}>
+                            <span className="mono absolute left-2 top-1.5 text-[8px] tracking-[0.18em] text-[#e2a468]/70">{String(i * 4 + k + 1).padStart(2, "0")}A</span>
+                        </div>
+                    ))}
+                </div>
+                <p className="mono mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[9px] uppercase tracking-[0.18em] text-[#a39d8f]">
+                    <span>Roll {String(i + 1).padStart(2, "0")} · {place.id} · exposed</span><span className="text-[#c8f04a]">In the darkroom</span>
+                </p>
+            </div>
+        </Reveal>
+    );
+}
 function PlaceRow({ place, photos, i }) {
-    const frames = photos.length ? photos : [null, null, null];
     return (
         <div data-testid={`place-${place.id}`} className="grid gap-6 border-t border-white/10 py-12 md:grid-cols-[260px_1fr] md:gap-12 md:py-16">
             <Reveal className="md:sticky md:top-28 md:self-start">
@@ -182,23 +212,18 @@ function PlaceRow({ place, photos, i }) {
                 <h3 className="font-display mt-2 text-3xl font-semibold uppercase sm:text-4xl">{place.id}</h3>
                 <p className="mono mt-3 text-[10px] uppercase leading-relaxed tracking-[0.16em] text-[#a39d8f]">{place.coords}{place.alt && <><br />Alt {place.alt}</>}</p>
             </Reveal>
-            <div className="grid grid-cols-2 items-end gap-3 md:grid-cols-3 md:gap-5">
-                {frames.map((ph, k) => (
-                    <Reveal key={ph?.id || k} delay={k * 0.08} className={k % 3 === 1 ? "md:translate-y-8" : ""}>
-                        {ph ? (
+            {photos.length === 0 ? <EmptyRoll place={place} i={i} /> : (
+                <div className="grid grid-cols-2 items-end gap-3 md:grid-cols-3 md:gap-5">
+                    {photos.map((ph, k) => (
+                        <Reveal key={ph.id} delay={k * 0.08} className={k % 3 === 1 ? "md:translate-y-8" : ""}>
                             <figure className="frame-hover">
                                 <div className="overflow-hidden rounded-md"><img src={mediaUrl(ph.file_id)} alt={ph.caption || `${place.id} frame`} loading="lazy" className="w-full object-cover" /></div>
                                 {(ph.caption || ph.meta) && <figcaption className="mt-2 text-xs text-[#d5cfc0]">{ph.caption} {ph.meta && <span className="mono text-[10px] text-[#a39d8f]">· {ph.meta}</span>}</figcaption>}
                             </figure>
-                        ) : (
-                            <div className={`${FRAME_SHAPES[k % 3]} flex flex-col items-center justify-center gap-2 rounded-md border border-dashed border-white/20 bg-white/[0.02] p-3 text-center`}>
-                                <span className="ph-tag">Frame needed</span>
-                                <span className="mono text-[9px] uppercase tracking-[0.14em] text-[#a39d8f]">{place.id} · original photo</span>
-                            </div>
-                        )}
-                    </Reveal>
-                ))}
-            </div>
+                        </Reveal>
+                    ))}
+                </div>
+            )}
         </div>
     );
 }
@@ -212,7 +237,7 @@ export function Beyond({ photos }) {
                 <Eyebrow i={4} />
                 <h2 className="font-display mt-5 max-w-4xl text-4xl font-semibold uppercase leading-[0.98] sm:text-5xl lg:text-7xl">Beyond the frame.</h2>
                 <p className="mt-6 max-w-xl text-sm leading-relaxed text-[#d5cfc0] sm:text-base">
-                    A camera roll of field notes, one roll per place. Empty frames are honest gaps waiting for the original photographs; nothing here is stock.
+                    A camera roll of field notes, one roll per place. Some rolls are still in the darkroom; every frame that appears here is an original, never stock.
                 </p>
                 <div className="mt-6 flex flex-wrap gap-3">
                     {DESIGNER.links.filter((l) => ["instagram", "facebook"].includes(l.id)).map((l) => (

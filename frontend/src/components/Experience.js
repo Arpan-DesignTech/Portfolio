@@ -110,7 +110,7 @@ export default function Experience() {
             engine?.set(c, t);
             const blur = Math.round(((1 - eased) * 12 + (c === 2 ? (1 - ss(0, 0.07, t)) * 5 : c === 3 ? (1 - ss(0, 0.09, t)) * 6 : 0)) * 2) / 2;
             if (blur !== lastBlur && canvasRef.current) { lastBlur = blur; canvasRef.current.style.filter = blur ? `blur(${blur}px)` : ""; }
-            const dim = Math.round((c === 4 ? ss(0, 0.05, t) * 0.8 : c === 5 ? 0.86 - 0.3 * ss(0.9, 1, t) : 0) * 100) / 100;
+            const dim = Math.round((c === 4 ? ss(0, 0.05, t) * 0.8 : c === 5 ? 0.86 - 0.5 * ss(0.8, 0.97, t) : 0) * 100) / 100;
             if (dim !== lastDim && dimRef.current) { lastDim = dim; dimRef.current.style.opacity = dim; }
             rootRef.current?.querySelectorAll("[data-beat]").forEach((el) => {
                 const [bc, from, to] = el.dataset.beat.split(":").map(Number);

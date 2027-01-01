@@ -463,7 +463,8 @@ async def videos():
                 vid = e.findtext("yt:videoId", "", _NS)
                 href = (e.find("a:link", _NS).get("href") if e.find("a:link", _NS) is not None else "")
                 items.append({"id": vid, "title": e.findtext("a:title", "", _NS), "published": e.findtext("a:published", "", _NS),
-                              "short": "/shorts/" in href, "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"})
+                              "short": "/shorts/" in href, "thumb": f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg",
+                              "poster": f"https://i.ytimg.com/vi/{vid}/{'oar2' if '/shorts/' in href else 'maxresdefault'}.jpg"})
             _videos["items"] = [i for i in items if re.fullmatch(r"[\w-]{6,20}", i["id"])]
         except Exception as exc:
             logger.warning("Moto Yatra feed unavailable: %s", exc)
