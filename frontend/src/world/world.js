@@ -217,7 +217,7 @@ function buildB(root, stations) {
     box(1.15, 1.25, 0.12, dark, 0, 1.75, -0.38, P); box(1.1, 0.12, 1.05, dark, 0, 0.98, 0.15, P);
     const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.95, 10), dark); stem.position.set(0, 0.5, 0.15); P.add(stem);
     // the dog, curled up beside the chair
-    const G = new THREE.Group(); G.position.set(2.0, 0, -1.0); G.rotation.y = 2.4; D.add(G);
+    const G = new THREE.Group(); G.position.set(-4.6, 0, 0.3); G.rotation.y = 2.3; G.scale.setScalar(1.35); D.add(G);
     const fur = std("#b08a5a", { roughness: 1 }), furD = std("#6e5233", { roughness: 1 });
     const dBody = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 0.75, 6, 12), fur); dBody.rotation.z = Math.PI / 2; dBody.position.set(0, 0.32, 0); dBody.scale.set(1, 1, 1.15); G.add(dBody);
     const dHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 12), fur); dHead.position.set(0.72, 0.36, 0.12); G.add(dHead);

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, ArrowUpRight, Play, X } from "lucide-react";
@@ -113,7 +114,7 @@ export function Workshop({ station, projects, onOpen, onStation }) {
             <AnimatePresence mode="wait">
                 {s && <StationCard key={s.id} station={s} projects={projects.filter((p) => p.station === s.id)} onOpen={onOpen} />}
             </AnimatePresence>
-            <Beat ch={2} from={0.87} to={0.965} className={`${PAD} glass hairline bottom-[12vh] rounded-2xl p-5 md:left-auto md:w-[30rem] md:p-7`}>
+            <Beat ch={2} from={0.87} to={0.965} className={`${PAD} glass hairline bottom-[12vh] rounded-2xl p-5 md:bottom-auto md:left-auto md:top-[15vh] md:w-[27rem] md:p-6`}>
                 <p className="mono text-[10px] uppercase tracking-[0.2em] text-[#c8f04a]">The desk</p>
                 <p className="font-serif-ed mt-3 text-2xl leading-tight sm:text-3xl">{DESIGNER.philosophy}</p>
             </Beat>
@@ -156,7 +157,7 @@ export function Road({ videos }) {
                     <a href={DESIGNER.links[4].href} target="_blank" rel="noopener noreferrer" data-testid="moto-channel-link" className="btn-ghost mt-4 inline-flex items-center gap-2">Watch Moto Yatra on YouTube <ArrowUpRight size={14} /></a>
                 )}
             </Beat>
-            <AnimatePresence>
+            {createPortal(<AnimatePresence>
                 {playing && (
                     <motion.div data-testid="video-lightbox" role="dialog" aria-modal="true" aria-label={playing.title} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                         className="pointer-events-auto fixed inset-0 z-[60] flex items-center justify-center bg-black/90 p-4" onClick={() => setPlaying(null)}>
@@ -166,7 +167,7 @@ export function Road({ videos }) {
                             className={playing.short ? "aspect-[9/16] h-[84vh] max-w-full rounded-xl" : "aspect-video w-full max-w-5xl rounded-xl"} />
                     </motion.div>
                 )}
-            </AnimatePresence>
+            </AnimatePresence>, document.body)}
         </>
     );
 }

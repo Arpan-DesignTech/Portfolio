@@ -34,8 +34,10 @@ export default function ContactForm() {
             await axios.post(`${API}/contact`, form);
             setStatus("sent");
             toast.success("Message received — talk soon.");
-        } catch {
+        } catch (err) {
             setStatus("error");
+            if (err?.response?.status === 422) return toast.error("Please add your name, a valid email and a message.");
+            if (err?.response?.status === 429) return toast.error("That's a lot of messages. Try again in a few minutes.");
             toast.error(
                 `Couldn't send — email ${DESIGNER.email} directly instead.`
             );

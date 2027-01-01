@@ -5,20 +5,24 @@ Create a distinctive, responsive portfolio website for a product designer, inspi
 
 Follow-up: user shared Instagram (arpanchatterjeedesign), Facebook (arp.fig) and LinkedIn (arpan-chatterjee-designer) for photos, work experience and courses.
 
+Redesign brief (2027-01): lens-led six-chapter journey (First Frame, Bengaluru, Workshop, Road, Beyond the Frame, Next Frame) with the Workshop as the emotional centre; real projects from the user's own index.html as the source of truth, nothing invented; owner photo uploads; email alert per contact message; Moto Yatra videos.
+
 ## Architecture
-- React (CRA) + Three.js procedural world (`src/world/world.js`): sky shader, stars, 4 ridge terrains, instanced city with window textures, wireframe monoliths, signal tower, snow. No downloaded 3D assets.
-- DOM overlays: IntroOverlay (iris reveal), Hud (nav, telemetry, motion toggle, editorial view), HotspotLayer (projected every frame), DestinationPanel, Fallback (editorial / non-WebGL).
-- All copy in `src/content.js`. Images self-hosted in `public/images/`.
-- FastAPI: `POST /api/contact`, `GET /api/contact` → Mongo `contact_messages`.
+- React (CRA) + Three.js procedural world (`src/world/world.js`), Framer Motion, Lenis.
+- `components/Experience.js` orchestrates Aperture intro, Viewfinder HUD, `Chapters.js` (chapter content, video lightbox portalled to body), `CaseStudy.js` dialog, `ContactForm.js`, `Studio.js` (owner room at /studio).
+- Static copy in `src/content.js`; projects/photos served from `GET /api/site`; case visuals in `public/cases/`.
+- FastAPI (`server.py`, `clerk_auth.py`, `emailer.py`, `email_guard.py`, `storage.py`): `/api/contact` (public POST, admin GET), `/api/upload` + `/api/photos` + `/api/projects` (admin), `/api/media/{id}` (public), `/api/site`, `/api/videos` (Moto Yatra YouTube feed), `/api/me`, `/api/users` (admin).
+- Sign-in: Emergent-managed Clerk, roles admin/member. Email: Emergent-managed. Files: Emergent Object Storage.
 
 ## Implemented (2027-01-01)
-- Intro with lens/iris reveal, Enter Experience + Skip Intro, camera fly-in
-- 6 destinations with hotspots, desktop top nav, mobile bottom chip nav, keyboard (← → 1–6 Esc), drag-to-look
-- Reduced motion (system + toggle), no audio, WebGL detection + editorial fallback, error boundary
-- Career: 6 real roles + education + tools from LinkedIn; social links (Instagram, Facebook, LinkedIn, YouTube Moto Yatra); location Bangalore
-- Contact form saved to MongoDB
+- Six-chapter lens-led journey, desk/monitor workshop scene, stations, case-study dialog with six narrative stages
+- Real projects from the user's portfolio source (MyTurf, Property Store, IQNEXT, CRIF Connect)
+- Five latest Moto Yatra videos with lightbox
+- Contact form saved to MongoDB with an email alert to the owner
+- Owner Studio: upload/delete photos, add/edit/delete projects; members are blocked
+- Test pass iteration_1 (frontend ~92%); fixed afterwards: video lightbox close blocked by HUD, unclear toast for invalid contact details, test ids on Studio delete buttons. Self-checked, not re-run through the testing agent.
 
 ## Backlog
-- P0: real case studies (titles, screens, metrics); real photos/film frames (Instagram can't be pulled automatically)
-- P1: contact email notifications to Arpan; availability text
-- P2: admin view of messages (GET /api/contact is currently unauthenticated), SEO/OG tags
+- P0: owner uploads real photos and film frames in Studio (gallery still shows labelled placeholders; Instagram/Facebook media can't be pulled automatically)
+- P1: custom confirm dialog for Studio deletes (currently browser confirm; photo delete has none)
+- P2: SEO/OG tags; hard scroll lock before entering

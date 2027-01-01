@@ -90,7 +90,7 @@ export default function Studio() {
                                     <span><span className="font-display font-semibold">{p.name}</span><span className="block text-xs text-[#a39d8f]">{STATIONS.find((s) => s.id === p.station)?.capability}</span></span>
                                     <span className="flex gap-2">
                                         <button className="hud-btn" onClick={() => { setEditing(p.id); setForm({ ...BLANK, ...p, tags: (p.tags || []).join(", "), sections: [...(p.sections || []), "", "", "", "", "", ""].slice(0, 6) }); }}>Edit</button>
-                                        <button aria-label={`Delete ${p.name}`} className="hud-btn" onClick={() => window.confirm(`Delete ${p.name}?`) && run(() => call(`/projects/${p.id}`, { method: "DELETE" }), "Project removed")}><Trash2 size={12} /></button>
+                                        <button aria-label={`Delete ${p.name}`} data-testid={`project-delete-${p.id}`} className="hud-btn" onClick={() => window.confirm(`Delete ${p.name}?`) && run(() => call(`/projects/${p.id}`, { method: "DELETE" }), "Project removed")}><Trash2 size={12} /></button>
                                     </span>
                                 </li>
                             ))}
@@ -142,7 +142,7 @@ export default function Studio() {
                             <figure key={p.id} data-testid={`studio-photo-${p.id}`} className="relative">
                                 <img src={mediaUrl(p.file_id)} alt={p.caption} loading="lazy" className="aspect-square w-full rounded-md object-cover" />
                                 <figcaption className="mono mt-1 text-[9px] uppercase tracking-[0.14em] text-[#a39d8f]">{p.place}</figcaption>
-                                <button aria-label="Delete photo" onClick={() => run(() => call(`/photos/${p.id}`, { method: "DELETE" }), "Photo removed")} className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1.5 text-white hover:text-[#c8f04a]"><Trash2 size={12} /></button>
+                                <button aria-label="Delete photo" data-testid={`photo-delete-${p.id}`} onClick={() => run(() => call(`/photos/${p.id}`, { method: "DELETE" }), "Photo removed")} className="absolute right-1.5 top-1.5 rounded-full bg-black/70 p-1.5 text-white hover:text-[#c8f04a]"><Trash2 size={12} /></button>
                             </figure>
                         ))}
                     </div>

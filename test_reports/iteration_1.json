@@ -1,0 +1,48 @@
+{
+  "summary": "Frontend-only review of the cinematic portfolio. Walked all 6 chapters (route-stop + keyboard), workshop stations, case-study dialog, road video lightbox, beyond/next-frame, contact form (valid + invalid), HUD buttons, mobile 390x800, and studio sign-in flows for admin/member. Found one critical stacking-context bug that breaks the video lightbox close/backdrop click.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "Experience <main> / Road video-lightbox",
+        "issue": "<main className='relative z-20'> creates a stacking context that traps the video-lightbox (z-[60]) below the sibling Viewfinder (z-30). At top-right the HUD `hud-contact-btn` (pointer-events-auto, nav parent z-30 wins over anything inside main) intercepts clicks on `video-close`; clicking the backdrop in that same region also hits the HUD instead of the lightbox. Playwright elementFromPoint at close-button centre returns `hud-contact-btn`, not the close button. Even `force=True` does not actually close the lightbox. Escape still works, but users with a mouse cannot close the video.",
+        "selector": "main.relative.z-20 / [data-testid=video-lightbox] / [data-testid=video-close]",
+        "priority": "HIGH",
+        "repro": "Enter experience → jump to chapter 04 (Road) → scroll ~94% of the road section → click a `video-*` thumb → try to click `video-close` or the dark backdrop near top-right. Nothing happens.",
+        "fix_hint": "Either (a) remove `z-20` from <main> so it does not create a stacking context (keep `relative`), or (b) render the lightbox via ReactDOM.createPortal to document.body, or (c) raise the lightbox's stacking by wrapping/attaching it outside <main>. The same root cause is a latent risk for the CaseStudy dialog (z-50, also a child of main) — case-close currently sits top-left so it escapes the overlap, but any interactive element the dialog places near the HUD would be blocked."
+      }
+    ],
+    "integration_issues": [
+      {
+        "flow": "Contact form — invalid email",
+        "issue": "Form has `noValidate` and no client-side email check, so an obviously invalid address ('not-an-email') is POSTed and the backend returns 422, which surfaces to the user as a generic 'Couldn't send — email arpanchatterjee221@gmail.com directly instead.' toast. The brief expects 'empty/invalid email shows an error toast and nothing is saved' — strictly satisfied (error toast shown, nothing saved), but the message is misleading (looks like a server outage rather than a validation problem).",
+        "affected_selectors": ["[data-testid=contact-form-email]", "[data-testid=contact-submit-btn]"]
+      }
+    ],
+    "design_issues": [
+      {
+        "screen": "Intro / before Enter",
+        "issues": ["document.documentElement.style.overflow='hidden' blocks wheel/touch scroll but does NOT block programmatic window.scrollTo. User-facing behaviour is fine; flagging in case the brief's 'page cannot scroll before entering' was meant as a hard invariant."]
+      }
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "HIGH: Fix video-lightbox stacking — remove `z-20` from <main> in Experience.js or portal the lightbox/CaseStudy dialogs to document.body so HUD cannot intercept clicks at the top-right.",
+    "MINOR: Validate email on the client in ContactForm before POST, or map the server's 422 into a friendlier 'Please enter a valid email' toast instead of the generic outage message.",
+    "MINOR: Add a data-testid to the project Delete and photo Delete buttons in Studio.js (currently only aria-label). Also, window.confirm for destructive actions is not test-friendly — consider a custom confirm."
+  ],
+  "critical_code_review_comments": [
+    "Experience.js line 186 `<main className='relative z-20'>` creates a stacking context that defeats every z-index set inside it (video-lightbox z-[60], case-study z-50). Root cause of the critical bug above.",
+    "ContactForm.js uses `noValidate` and catches all axios errors as a single 'Couldn't send' message — no distinction between 422 validation errors and network errors.",
+    "Studio.js destructive actions rely on window.confirm and have no data-testid on Delete buttons, making automated regression testing awkward."
+  ],
+  "updated_files": ["/app/memory/test_credentials.md"],
+  "success_rate": {"backend": "not tested (per review_request)", "frontend": "~92% (all chapters, navigation, case study, contact, studio admin+member, mobile OK; only the road video-lightbox close is broken)"},
+  "test_credentials": "admin+clerk_test@example.com / member+clerk_test@example.com — password Test-pass-12345!. Tokens/tickets regenerated via `cd /app/backend && python3 tests/clerk_tokens.py`.",
+  "seed_data_creation": "Created and then deleted one TEST_Agent_Project via Studio UI (id a51794f2-da92-4884-ad12-74d10c2394c6) — verified absent from /api/site after cleanup. One contact message sent to delivered@resend.dev (expected Resend sink). No other data touched.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "The cinematic scroll flow works well in headless Chromium with WebGL (world-canvas renders, no static-scene fallback observed). Use route-stop-N buttons for reliable chapter jumps rather than raw window.scrollTo. For sign-in, regenerate tickets first with tests/clerk_tokens.py — they are single-use. The only critical bug is the video-lightbox stacking issue; retest after main agent removes `z-20` from <main> by reopening a Road video and clicking close.",
+  "rca_of_the_issue": "CSS stacking contexts: any positioned element with a non-auto z-index creates its own stacking context. `<main className='relative z-20'>` in Experience.js therefore caps every descendant's z-index at whatever the main itself renders at (z:20) relative to its siblings. The Viewfinder is rendered as a sibling of <main> at z-30 — so the viewfinder HUD always paints above every fixed element inside main, regardless of the value written on them. video-lightbox (z-[60]) and case-study (z-50) both sit inside main and are therefore below the HUD. Fix: drop the z-20 on main (or portal the modals to body)."
+}
