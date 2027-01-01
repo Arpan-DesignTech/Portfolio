@@ -14,7 +14,7 @@ const INQUIRIES = [
 ];
 
 const fieldCls =
-    "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus:border-amber-400/60 focus:outline-none";
+    "w-full rounded-xl border border-white/12 bg-white/[0.04] px-4 py-3 text-sm text-stone-100 placeholder:text-stone-500 transition-colors focus:border-lime-300/60 focus:outline-none";
 
 export default function ContactForm() {
     const [form, setForm] = useState({
@@ -48,7 +48,7 @@ export default function ContactForm() {
                 <div>
                     <label
                         htmlFor="cf-name"
-                        className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-slate-400"
+                        className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-stone-400"
                     >
                         Name
                     </label>
@@ -65,7 +65,7 @@ export default function ContactForm() {
                 <div>
                     <label
                         htmlFor="cf-email"
-                        className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-slate-400"
+                        className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-stone-400"
                     >
                         Email
                     </label>
@@ -84,7 +84,7 @@ export default function ContactForm() {
             <div>
                 <label
                     htmlFor="cf-inquiry"
-                    className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-slate-400"
+                    className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-stone-400"
                 >
                     Inquiry type
                 </label>
@@ -96,7 +96,7 @@ export default function ContactForm() {
                     onChange={set("inquiry")}
                 >
                     {INQUIRIES.map((i) => (
-                        <option key={i} value={i} className="bg-[#0d1322]">
+                        <option key={i} value={i} className="bg-[#151513]">
                             {i}
                         </option>
                     ))}
@@ -105,7 +105,7 @@ export default function ContactForm() {
             <div>
                 <label
                     htmlFor="cf-message"
-                    className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-slate-400"
+                    className="hud-mono mb-2 block text-[10px] uppercase tracking-[0.2em] text-stone-400"
                 >
                     Message
                 </label>
