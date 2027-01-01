@@ -1,0 +1,352 @@
+{
+  "project_title": "The Long Way Around — Arpan Portfolio",
+  "archetype": "Architectural Mysticism / Hybrid High-Alpine & Cyber-Physical Editorial",
+  "theme": "Dark Atmospheric Night",
+  "design_direction": {
+    "philosophy": "A cinematic realistic 3D hybrid world merging Himalayan crags, a nocturnal high-density metropolis, and ethereal digital monoliths into one continuous explorable universe. Spatial storytelling replaces standard portfolio templates.",
+    "world_lore": "'The Long Way Around' is not an accidental detour; it is Arpan's deliberate methodology—embracing high-altitude patience, metropolis velocity, and structural software precision.",
+    "emotional_tone": "Cinematic, introspective, architectural, quiet luxury, nocturnal clarity, restrained kinetic energy"
+  },
+  "typography": {
+    "headline_font": "Playfair Display, Cormorant Garamond, serif",
+    "body_font": "Plus Jakarta Sans, Inter, sans-serif",
+    "mono_font": "JetBrains Mono, monospace",
+    "weights": {
+      "display": "300 or 400 with italic accents",
+      "heading": "600",
+      "body": "400",
+      "label": "500"
+    },
+    "hierarchy": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.05] font-light",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl tracking-tight font-normal",
+      "h3_destination": "text-xl sm:text-2xl tracking-normal font-medium",
+      "h4_card": "text-lg sm:text-xl font-medium",
+      "body": "text-sm sm:text-base leading-relaxed text-slate-300",
+      "overline": "text-xs tracking-[0.25em] uppercase font-mono text-amber-400/90",
+      "hud_data": "text-[11px] tracking-wider uppercase font-mono text-slate-400"
+    }
+  },
+  "colors": {
+    "background_deep_space": "#05070D",
+    "background_indigo_abyss": "#080C16",
+    "surface_glass_panel": "rgba(10, 16, 28, 0.78)",
+    "surface_card_dark": "#0D1322",
+    "border_subtle": "rgba(255, 255, 255, 0.12)",
+    "border_accent_amber": "rgba(245, 166, 35, 0.4)",
+    "primary_text": "#F8FAFC",
+    "secondary_text": "#94A3B8",
+    "muted_text": "#64748B",
+    "accents": {
+      "amber_hearth": "#F5A623",
+      "alpine_glacier_cyan": "#38BDF8",
+      "twilight_violet": "#818CF8",
+      "signal_amber_glow": "rgba(245, 166, 35, 0.25)"
+    },
+    "three_js_palette": {
+      "fog_color": "#060912",
+      "sky_zenith": "#030408",
+      "sky_horizon": "#111827",
+      "mountain_rock": "#1A2234",
+      "snow_summit": "#A5B4FC",
+      "city_window_warm": "#FBBF24",
+      "city_window_cool": "#60A5FA",
+      "beacon_gold": "#F59E0B"
+    }
+  },
+  "spacing_and_layout": {
+    "scale": "p-1, p-2, p-4, p-6, p-8, p-12, p-16, p-20, p-24, p-32",
+    "hud_container_padding": "px-6 py-4 md:px-12 md:py-6",
+    "destination_panel": "max-w-2xl w-full p-6 sm:p-10",
+    "border_radius": {
+      "outer_panel": "rounded-2xl",
+      "inner_widget": "rounded-xl",
+      "pill_button": "rounded-full"
+    }
+  },
+  "interactive_architecture": {
+    "scenes": [
+      {
+        "id": "intro_lens_reveal",
+        "name": "Opening Shutter / Aperture Reveal",
+        "behavior": "Full-screen dark cinematic lens overlay with circular iris breathing animation, subtle camera optical grid, focal length indicators ('FL: 35mm F/1.4'), portfolio title 'The Long Way Around', by Arpan, with two primary CTAs: 'Enter Experience' (initiates camera flight through lens into 3D world) and 'Skip Intro' (immediate world HUD with Selected Work active).",
+        "testid_elements": [
+          "intro-overlay",
+          "enter-experience-btn",
+          "skip-intro-btn",
+          "sound-toggle-btn",
+          "focal-lens-hud"
+        ]
+      },
+      {
+        "id": "continuous_3d_world",
+        "name": "Himalayan - Metropolis - Digital Hybrid World",
+        "behavior": "A procedural Three.js environment rendered via canvas with OrbitControls or smooth camera pathing. Left-flank features jagged snow-dusted ridges; center valley houses glowing glass skyscrapers and light highways; floating architectural portals represent digital product space. 6 distinct interactive hotspots projected onto screen space with pulsating beacons and coordinate labels.",
+        "hotspots": [
+          {
+            "id": "selected_work",
+            "title": "Selected Work",
+            "subtitle": "Product Design Case Studies",
+            "coordinates": "LAT 28°35'N · 83°49'E",
+            "position3d": [-18, 6, -12],
+            "accent": "amber_hearth"
+          },
+          {
+            "id": "photography_cinematography",
+            "title": "Light & Shadow",
+            "subtitle": "Photography & Cinematography",
+            "coordinates": "LAT 28°14'N · 84°02'E",
+            "position3d": [14, 18, -25],
+            "accent": "alpine_glacier_cyan"
+          },
+          {
+            "id": "creative_beginnings",
+            "title": "Origin Ridge",
+            "subtitle": "Creative Beginnings & Early Works",
+            "coordinates": "LAT 27°42'N · 85°19'E",
+            "position3d": [-22, 14, -38],
+            "accent": "twilight_violet"
+          },
+          {
+            "id": "professional_career",
+            "title": "Monolith Grid",
+            "subtitle": "Professional Career & Leadership",
+            "coordinates": "LAT 37°46'N · 122°24'W",
+            "position3d": [6, 2, -10],
+            "accent": "amber_hearth"
+          },
+          {
+            "id": "travel_stories",
+            "title": "Passage Notes",
+            "subtitle": "High Altitude Expeditions & Travel",
+            "coordinates": "LAT 32°14'N · 77°11'E",
+            "position3d": [-8, 22, -45],
+            "accent": "alpine_glacier_cyan"
+          },
+          {
+            "id": "contact",
+            "title": "Signal Tower",
+            "subtitle": "Dispatch / Connect with Arpan",
+            "coordinates": "LAT 19°04'N · 72°52'E",
+            "position3d": [20, 8, -8],
+            "accent": "amber_hearth"
+          }
+        ]
+      }
+    ],
+    "hud_and_navigation": {
+      "top_header": {
+        "left": "Logo mark 'ARPAN' + 'THE LONG WAY AROUND' in mono tracking-[0.2em] font",
+        "center": "Direct Route Selector: quick access pills for all 6 destinations + 'Selected Work' highlighted route",
+        "right": "Audio State [Muted by default, user toggleable], Mode Switcher (3D World / Direct Editorial Index), Reduced Motion toggle"
+      },
+      "bottom_hud": {
+        "left": "Telemetry readout: Altitude, Coordinates, Compass Heading, FPS counter",
+        "center": "Camera waypoint indicator (1/6 Destinations)",
+        "right": "Orbit / Drag guidance tooltip or 'Next Destination' stepper button"
+      }
+    },
+    "destination_panels": {
+      "style": "Floating glassmorphic editorial panel (backdrop-blur-2xl bg-[#0a101ce0] border border-white/10 shadow-2xl), slides in from right on desktop, bottom-sheet style on mobile with grab handle.",
+      "sections": [
+        {
+          "key": "selected_work",
+          "title": "Selected Work / Product Design",
+          "subtitle": "Systems, Spatial Interfaces & Complex Workflows",
+          "items": [
+            {
+              "title": "Kailash OS — High Altitude Field Terminal",
+              "role": "Lead Product Designer",
+              "tag": "Spatial UX / Extreme Environment",
+              "desc": "An offline-first expedition management dashboard built for high-latitude mountaineering and disaster telecommunications.",
+              "metric": "+42% battery preservation, zero-latency mesh telemetry",
+              "placeholder_note": "[Editable Project Asset: /projects/kailash-os.md]"
+            },
+            {
+              "title": "Aetheria Studio — Generative Sound Sculptor",
+              "role": "Principal Product & Interaction Designer",
+              "tag": "Creative Tooling / Web Audio API",
+              "desc": "Node-based visual synthesizer translating ambient mountain acoustics into generative parametric motion design.",
+              "metric": "Featured on Awwwards Site of the Day, 180k monthly active creators",
+              "placeholder_note": "[Editable Project Asset: /projects/aetheria-studio.md]"
+            },
+            {
+              "title": "Metropolis Velocity — Urban Rail Dispatch System",
+              "role": "Staff Product Designer",
+              "tag": "Real-time Operations / B2B SaaS",
+              "desc": "High-density multi-screen transit dispatch system coordinating 4,200 autonomous light-rail units.",
+              "metric": "Reduced incident triage time from 4.8m to 42s",
+              "placeholder_note": "[Editable Project Asset: /projects/metropolis-velocity.md]"
+            }
+          ]
+        },
+        {
+          "key": "photography_cinematography",
+          "title": "Photography & Cinematography",
+          "subtitle": "Sub-zero frames, twilight silhouettes, and slow documentary shorts",
+          "items": [
+            {
+              "title": "Silence at 5,400 Meters",
+              "medium": "Medium Format Film + 35mm Anamorphic",
+              "location": "Annapurna Sanctuary & Upper Mustang",
+              "desc": "A 4-year photographic inquiry into how isolation shapes architectural form and personal interiority."
+            },
+            {
+              "title": "Concrete Twilight",
+              "medium": "Arri Alexa Mini · 4K Prores 4444",
+              "location": "Tokyo, Mumbai, Seoul",
+              "desc": "A nocturnal visual essay examining commuter light patterns and modern brutalist geometry."
+            }
+          ]
+        },
+        {
+          "key": "creative_beginnings",
+          "title": "Creative Beginnings",
+          "subtitle": "Printmaking, Darkroom Chemistry & First Lines of Code",
+          "content": "Before vector grids and high-concurrency systems, Arpan began in physical darkrooms in Kathmandu and Mumbai—printing silver-gelatin contact sheets, studying Swiss modernist poster typography, and hand-coding HTML pages on dial-up internet. That tactile obsession with material friction still governs his digital product philosophy today."
+        },
+        {
+          "key": "professional_career",
+          "title": "Professional Career",
+          "subtitle": "12+ Years Designing at the Intersection of Systems & Craft",
+          "milestones": [
+            {
+              "year": "2024 — Present",
+              "role": "Independent Staff Product Designer & Spatial Technologist",
+              "company": "Studio The Long Way Around",
+              "focus": "Advising deep-tech and spatial computing startups on flagship UX architecture."
+            },
+            {
+              "year": "2021 — 2024",
+              "role": "Head of Product Design",
+              "company": "Horizon Grid Systems",
+              "focus": "Scaled core design organization from 3 to 22 designers across 4 continents."
+            },
+            {
+              "year": "2018 — 2021",
+              "role": "Senior Interaction Designer",
+              "company": "Apex Digital Labs",
+              "focus": "Prototyped next-gen spatial data visualizations and financial terminal interfaces."
+            }
+          ]
+        },
+        {
+          "key": "travel_stories",
+          "title": "Travel Stories & Passages",
+          "subtitle": "Field Dispatches from High Altitudes and Forgotten Transit Corridors",
+          "stories": [
+            {
+              "title": "The Road to Spiti: What Dirt Tracks Teach About Latency",
+              "coordinates": "Kaza Pass · 3,800m",
+              "snippet": "When a landslide closes the pass for three days, you stop calculating ETA. You begin to appreciate resilience over speed."
+            },
+            {
+              "title": "Midnight on the Shinkansen",
+              "coordinates": "Tokaido Line · 285 km/h",
+              "snippet": "Watching neon reflection slip off wet window glass at 280 km/h: the ultimate test of optical ergonomics."
+            }
+          ]
+        },
+        {
+          "key": "contact",
+          "title": "Dispatch / Connect",
+          "subtitle": "Direct Line to Arpan's Studio",
+          "fields": ["Name", "Email", "Inquiry Type (Product Design, Advisory, Cinematography, Speaking)", "Message"],
+          "direct_links": {
+            "email": "arpan@thelongwayaround.design",
+            "location": "Himalayan Base / Global Remote",
+            "availability": "Booking Q2/Q3 2027 Design Sprints"
+          }
+        }
+      ]
+    }
+  },
+  "non_webgl_and_accessibility_fallback": {
+    "strategy": "Seamless graceful degradation without broken canvases. If WebGL is unavailable or user enables Reduced Motion / 'Editorial View', the site switches to a high-contrast editorial scrollytelling view.",
+    "fallback_layout": "Full-bleed dark atmospheric editorial layouts with layered static mountain/city photography, ambient low-computation CSS glows, sticky table-of-contents HUD, and full keyboard navigation (Tab, Arrow keys, Esc to dismiss panels).",
+    "reduced_motion": "All 3D camera sweeps are bypassed with instant fade transitions; particle animations pause; hotspots become accessible keyboard-navigable list items with aria-expanded states."
+  },
+  "three_js_implementation_blueprint": {
+    "engine": "Three.js (installed or imported via three/fiber or raw Three.js canvas)",
+    "scene_components": [
+      "Procedural Terrain Plane (PlaneGeometry with simplex/perlin noise displacement for snow-crested mountain peaks)",
+      "Low-Poly City Blocks (InstancedMesh of box geometries with varied heights, emissive window shader/materials, and neon traffic particle ribbons)",
+      "Digital Monoliths (Floating glass-wireframe tetrahedrons and prisms with subtle slow rotation)",
+      "Atmospheric Volumetrics (Linear fog #060912 from distance 30 to 180, particle starfield of 2,400 twinkling points)",
+      "Lighting (Directional moon/zenith light in cool indigo #818CF8, warm point lights in amber #F59E0B representing city lights, ambient rim lighting #1E293B)",
+      "Projected Hotspots: Vector3.project(camera) to calculate 2D screen coordinates for DOM hotspot buttons with ping animation"
+    ],
+    "performance_guards": {
+      "target_fps": "60 fps on desktop, 45 fps minimum on mobile",
+      "pixel_ratio_cap": "Math.min(window.devicePixelRatio, 2)",
+      "frustum_culling": true,
+      "instanced_rendering": true
+    }
+  },
+  "image_urls": {
+    "himalayan_peaks": [
+      {
+        "url": "https://images.unsplash.com/photo-1681018756138-e489f082a2a5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwyfHxoaW1hbGF5YW4lMjBtb3VudGFpbiUyMG5pZ2h0JTIwc3RhcnN8ZW58MHx8fHwxNzk4Nzg4NTUxfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Hero / Atmospheric Backdrops",
+        "description": "Snow-crested Himalayan summit under dense starry night sky for fallback view and photography panels"
+      },
+      {
+        "url": "https://images.pexels.com/photos/17725725/pexels-photo-17725725.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Travel Stories / Expeditions",
+        "description": "Breathtaking view of the Milky Way illuminating high altitude Zanskar mountains"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1507475834979-531ebe544dbb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzl8MHwxfHNlYXJjaHwzfHxoaW1hbGF5YW4lMjBtb3VudGFpbiUyMG5pZ2h0JTIwc3RhcnN8ZW58MHx8fHwxNzk4Nzg4NTUxfDA&ixlib=rb-4.1.0&q=85",
+        "category": "Mountain Silhouettes",
+        "description": "Brown mountain ridge under deep starlight, providing organic grounding contrast"
+      }
+    ],
+    "city_architecture": [
+      {
+        "url": "https://images.unsplash.com/photo-1794124811984-ab73f0f32af6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHw0fHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBkdXNrJTIwY2l0eSUyMGxpZ2h0c3xlbnwwfHx8fDE3OTg3ODg1NTF8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Metropolis Architecture",
+        "description": "Modern glass skyscrapers against purple dusk with interior lights for Professional Career panel"
+      },
+      {
+        "url": "https://images.pexels.com/photos/15687304/pexels-photo-15687304.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Modern Glass Facades",
+        "description": "Modern building with geometric glass facade reflecting warm evening illumination"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1781832480441-edc3380df702?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Nzd8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBhcmNoaXRlY3R1cmUlMjBkdXNrJTIwY2l0eSUyMGxpZ2h0c3xlbnwwfHx8fDE3OTg3ODg1NTF8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Cityscape Twilight",
+        "description": "Nocturnal skyline with architectural promenade and dusk gradients"
+      }
+    ],
+    "studio_workspace": [
+      {
+        "url": "https://images.pexels.com/photos/16307279/pexels-photo-16307279.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "category": "Product Design Craft",
+        "description": "Sleek modern designer workspace with tablet, stylus, precision keyboard and audio gear"
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1598016677484-ad34c3fd766e?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwxfHxtaW5pbWFsaXN0JTIwcHJvZHVjdCUyMGRlc2lnbiUyMHN0dWRpbyUyMHdvcmtzcGFjZXxlbnwwfHx8fDE3OTg3ODg1NTV8MA&ixlib=rb-4.1.0&q=85",
+        "category": "Studio Still Life",
+        "description": "Minimalist wooden drafting desk with design hardware in warm natural light"
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Install 'three' using yarn ('yarn add three') if not present, to render the procedural 3D hybrid world canvas smoothly with zero heavyweight GLTF downloads.",
+    "Build the procedural scene: generate mountain topography with noisy plane vertices, city towers with procedural instanced boxes, and digital floating wireframe prisms. This ensures instantaneous load time under 1.5 seconds.",
+    "Place the opening full-screen camera-lens reveal overlay with two distinct buttons: 'Enter Experience' (triggers camera push-in and aperture open) and 'Skip Intro' (instantly removes overlay and sets focus to Selected Work).",
+    "Overlay interactive hotspot pins projected from 3D coordinates to DOM screenspace with coordinate labels (e.g. LAT/LONG) and pulsating amber beacons.",
+    "Ensure every destination panel has clearly marked editable placeholder notices (e.g. '[EDITABLE ASSET: /content/selected-work/kailash-os.json]') as requested by the user.",
+    "Provide a dedicated top HUD with: 'Direct Route' quick dropdown/pills, audio toggle (default muted, user can unmute), view mode toggle (3D World vs Editorial Fallback), and accessibility controls.",
+    "Implement comprehensive keyboard controls: Arrow keys / WASD to pan camera, '1'-'6' keys for direct travel to hotspots, ESC to close active destination panel, TAB for focus accessibility.",
+    "Add explicit 'data-testid' attributes to all interactive elements including 'enter-experience-btn', 'skip-intro-btn', 'hotspot-selected_work', 'destination-panel-close', 'contact-submit-btn', 'mode-toggle-btn', and 'nav-direct-route'.",
+    "Maintain strict color contrast: text over panels must use opaque/semi-opaque crystal glass ('bg-[#080c16]/85' with 'backdrop-blur-2xl'), never transparent backgrounds where text collides with 3D stars or lights.",
+    "Mobile Responsiveness: On screens < 768px, compress the 3D HUD into an elegant bottom bar with touch swipe or quick destination carousel, and expand panels as smooth bottom-sheets."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": {
+    "anti_ai_slop": "Do not default to standard purple tech gradients or centered generic cards. Use high-contrast nocturnal indigo (#05070D, #080C16) paired with precise warm amber (#F5A623) and high-alpine glacier tint (#38BDF8).",
+    "typography_rule": "Headings must use Playfair Display or Cormorant Garamond font with tight tracking, never default Inter or Roboto for headers. Body and HUD use crisp mono and geometric sans.",
+    "transition_rule": "Never use 'transition: all'. Explicitly state 'transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease'.",
+    "spacing_rule": "Maintain generous breathing room in destination panels (p-6 to p-10) so editorial text and metrics feel gallery-grade."
+  }
+}
